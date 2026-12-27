@@ -1,0 +1,4 @@
+node_modules/
+preview/
+.venv/
+__pycache__/

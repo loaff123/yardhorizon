@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c323b" />
+    <title>YardHorizon · Container relocation lab</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c323b' d='M0 6h19v10H0zM0 18h12v10H0zM14 18h18v10H14z'/%3E%3Cpath fill='%23f4ad43' d='M21 6h11v10H21z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <div class="brand">
+          <svg width="39" height="32" viewBox="0 0 39 32" aria-hidden="true">
+            <path fill="currentColor" d="M0 2h22v13H0zM0 17h14v13H0zM16 17h23v13H16z" />
+            <path fill="#ef9e29" d="M24 2h15v13H24z" />
+            <path
+              stroke="#fff"
+              stroke-opacity=".78"
+              stroke-width="1.5"
+              d="M4 5v7m4-7v7m-4 8v7m4-7v7m12-7v7m4-7v7"
+            />
+          </svg>
+          YardHorizon
+        </div>
+        <span class="tagline" data-i="tag"></span>
+        <button id="language" lang="zh-Hans">简体中文</button>
+        <button id="download" class="outline" data-label="download" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" />
+          </svg>
+          <span data-i="download"></span>
+        </button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro row">
+        <div>
+          <h1 data-i="title">How much pickup notice is enough?</h1>
+          <p data-i="intro"></p>
+        </div>
+        <div class="row actions">
+          <select id="example" data-label="example">
+            <option value="demo" data-i="demo"></option>
+            <option value="quartet" data-i="quartet"></option>
+            <option value="batches" data-i="batches"></option>
+            <option value="paper" data-i="paper"></option>
+            <option value="trap" data-i="trap"></option>
+            <option value="custom" data-i="custom" disabled hidden></option>
+          </select>
+          <button id="edit" disabled class="outline" aria-haspopup="dialog">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4" />
+            </svg>
+            <span data-i="edit"></span>
+          </button>
+        </div>
+      </div>
+      <noscript>Enable JavaScript to run YardHorizon. 请启用 JavaScript。</noscript>
+      <p role="status" id="loading"></p>
+      <p role="alert" id="problem"></p>
+      <div id="lab" hidden>
+        <section class="simulator" aria-labelledby="replay">
+          <div class="row settings">
+            <h2 id="replay" data-i="replay"></h2>
+            <select id="order" data-label="order"></select>
+            <label for="window"><span data-i="notice"></span> <b id="size"></b></label>
+            <input type="range" min="1" step="1" value="1" id="window" />
+          </div>
+          <div class="yard">
+            <div class="queue">
+              <div class="tape-row">
+                <span data-i="upcoming"></span>
+                <div id="tape"></div>
+              </div>
+              <div class="tape-row">
+                <span data-i="collected"></span>
+                <div id="history"></div>
+              </div>
+            </div>
+            <svg id="bay" role="img"></svg>
+            <div class="key">
+              <span data-i="target"></span><span data-i="blocker"></span><span data-i="other"></span>
+            </div>
+          </div>
+          <div class="row transport">
+            <div class="status">
+              <span class="overline" id="count"></span>
+              <strong id="move" role="status"></strong>
+            </div>
+            <div class="row controls">
+              <button class="outline" id="reset" data-label="reset">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 4v6h6M4 10a8.4 8.4 0 1 1 .7 6" />
+                </svg>
+              </button>
+              <button class="outline" id="previous" data-label="previous">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+              </button>
+              <button class="solid" id="next">
+                <span data-i="next"></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+              </button>
+            </div>
+          </div>
+          <input type="range" min="0" step="1" value="0" id="step" data-label="step" />
+          <p id="shared"></p>
+        </section>
+        <section class="results" aria-labelledby="chart-title">
+          <h2 data-i="chart" id="chart-title"></h2>
+          <p data-i="benchmark"></p>
+          <div class="metrics">
+            <div><strong id="worst"></strong><span id="worst-label"></span></div>
+            <div><strong id="zero"></strong><span data-i="zero"></span></div>
+          </div>
+          <div id="bars" role="group" data-label="chart"></div>
+          <p class="axis" data-i="axis"></p>
+          <p id="witness"></p>
+          <h2 data-i="compare"></h2>
+          <table id="comparison" data-label="compare">
+            <thead>
+              <tr>
+                <th data-i="schedule"></th>
+                <th data-i="full"></th>
+                <th id="selected"></th>
+                <th data-i="extra"></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot>
+              <tr>
+                <th scope="row" data-i="total"></th>
+                <td id="minimum"></td>
+                <td id="sum"></td>
+                <td id="difference"></td>
+              </tr>
+            </tfoot>
+          </table>
+          <details>
+            <summary data-i="all"></summary>
+            <div id="orders"></div>
+          </details>
+        </section>
+      </div>
+      <details class="guide">
+        <summary data-i="guide"></summary>
+        <div class="notes">
+          <p data-i="rule"></p>
+          <p data-i="reveal"></p>
+          <p data-i="objective"></p>
+        </div>
+      </details>
+    </main>
+    <footer class="wrap row">
+      <span id="source"></span>
+      <div>
+        <a href="./NOTICE.md" data-i="credits"></a> · <a href="./LICENSE" data-i="license"></a>
+      </div>
+    </footer>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <h2 id="editor-title" data-i="editor"></h2>
+      <p id="format" data-i="format"></p>
+      <textarea
+        id="input"
+        data-label="json"
+        aria-describedby="format"
+        spellcheck="false"
+        autocorrect="off"
+        autocapitalize="off"
+        autocomplete="off"
+      ></textarea>
+      <div id="error" role="alert"></div>
+      <div class="row">
+        <button class="outline" id="cancel" data-i="cancel"></button>
+        <button class="solid" id="run" data-i="run"></button>
+      </div>
+    </dialog>
+  </body>
+</html>
