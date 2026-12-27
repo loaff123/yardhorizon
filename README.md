@@ -1,5 +1,7 @@
 # YardHorizon
 
+[Try YardHorizon · 在线体验](https://loaff123.github.io/yardhorizon/)
+
 In the opening bay, boxes 6 and 7 block pickup 1. Where should 6 go? The first two schedules agree on five pickups. With six visible, the crane can send 6 to stack 4 in one schedule and stack 3 in the other. That distinction removes the last unavoidable extra move.
 
 YardHorizon explores how much advance notice matters in a small container yard. A dispatcher knows a list of possible pickup orders. The next **k** requests, including the current one, are visible. Each collection reveals one more. Orders that still look alike must get exactly the same decisions. The solver tries every window size and identifies a group of orders that forces the worst penalty.
